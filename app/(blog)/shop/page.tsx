@@ -64,12 +64,8 @@ export default async function ShopPage({
   return (
     <div className="container mx-auto px-5 py-10 md:py-14">
       <h1 className="mb-6 text-6xl font-bold leading-tight tracking-tighter md:text-7xl">
-        Shop für Sammlerstücke
+        Shop für aktuelle Bücher und Sammlerstücke
       </h1>
-      <p className="mb-9 text-lg text-gray-600">
-        Seltene Bücher, Sammlerstücke und Erinnerungsstücke zu Albert Vigoleis
-        Thelen und seinen literarischen Werken.
-      </p>
 
       {products.length > 0 && (
         <div className="mx-auto mb-5 max-w-4xl">

@@ -38,7 +38,7 @@ export async function cancelPurchaseRequest(token: string, _previous: Cancellati
   try {
     const order = await findCancellableOrder(token);
     if (!order || order.status !== "pending" || order.cancelledAt) {
-      return { status: "unavailable", message: "Diese Anfrage kann über diesen Link nicht mehr storniert werden." };
+      return { status: "unavailable", message: "Diese Bestellung kann über diesen Link nicht mehr storniert werden." };
     }
     try {
       await writeClient.patch(order._id).ifRevisionId(order._rev).set({
@@ -48,7 +48,7 @@ export async function cancelPurchaseRequest(token: string, _previous: Cancellati
       }).unset(["cancellationTokenHash"]).commit();
     } catch (error) {
       console.error("Cancellation conflict or storage failure:", error);
-      return { status: "unavailable", message: "Diese Anfrage konnte nicht storniert werden. Möglicherweise hat sich ihr Status geändert. Bitte wenden Sie sich an den Shop." };
+      return { status: "unavailable", message: "Diese Bestellung konnte nicht storniert werden. Möglicherweise hat sich ihr Status geändert. Bitte wenden Sie sich an den Shop." };
     }
 
     let sent = false;
@@ -73,8 +73,8 @@ export async function cancelPurchaseRequest(token: string, _previous: Cancellati
     return {
       status: "cancelled",
       message: sent
-        ? "Ihre Kaufanfrage wurde storniert. Es wurde keine Zahlung abgebucht."
-        : "Ihre Kaufanfrage wurde storniert, aber wir konnten nicht bestätigen, dass der Shop per E-Mail benachrichtigt wurde. Bitte wenden Sie sich direkt an den Shop.",
+        ? "Ihre Bestellung wurde storniert. Es wurde keine Zahlung abgebucht."
+        : "Ihre Bestellung wurde storniert, aber wir konnten nicht bestätigen, dass der Shop per E-Mail benachrichtigt wurde. Bitte wenden Sie sich direkt an den Shop.",
     };
   } catch (error) {
     console.error("Failed to check cancellation request:", error);
