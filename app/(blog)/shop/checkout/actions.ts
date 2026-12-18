@@ -205,8 +205,8 @@ export async function createOrder(input: CreateOrderInput): Promise<CreateOrderR
     const deliveries = await Promise.allSettled([
       sendShopEmail(config, merchantEmail, `Kaufanfrage ${orderNumber}`,
         `Kaufanfrage ${orderNumber}\n\n${lines}\n\n${pricingText}\n\nKunde: ${customer.name}\nE-Mail: ${customer.email}${customer.phone ? `\nTelefon: ${customer.phone}` : ""}\n\nLieferadresse:\n${addressText({ name: customer.name, ...customer.shippingAddress })}\n\nRechnungsadresse:\n${addressText({ name: customer.name, ...customer.billingAddress })}\n\nEs wurde keine Zahlung vorgenommen.`, `purchase-${orderId}-merchant`),
-      sendShopEmail(config, customer.email, `Ihre Kaufanfrage ${orderNumber}`,
-        `Vielen Dank für Ihre Kaufanfrage ${orderNumber}.\n\n${lines}\n\n${pricingText}\n\nDie Verfügbarkeit wird persönlich bestätigt. Wir melden uns bei Ihnen bezüglich der Rechnung. Es wurde noch keine Zahlung vorgenommen.\n\nSie können Ihre Anfrage stornieren, bevor sie als bezahlt markiert wird. Rufen Sie dazu folgende Seite auf:\n${cancellationUrl}`, `purchase-${orderId}-customer`),
+      sendShopEmail(config, customer.email, `Ihre Bestellung ${orderNumber}`,
+        `Vielen Dank für Ihre Bestellung ${orderNumber}.\n\n${lines}\n\n${pricingText}\n\nWir senden Ihnen das Gewünschte per Rechnung. Es wurde noch keine Zahlung vorgenommen.\n\nSie können Ihre Anfrage stornieren. Bitte rufen Sie dazu folgende Seite auf:\n${cancellationUrl}`, `purchase-${orderId}-customer`),
     ]);
     const merchantSent = deliveries[0].status === "fulfilled";
     const customerSent = deliveries[1].status === "fulfilled";

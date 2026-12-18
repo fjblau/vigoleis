@@ -124,16 +124,16 @@ export default function Checkout() {
   if (result) {
     return (
       <div className="mx-auto max-w-2xl">
-        <h1 className="mb-6 text-5xl font-bold leading-tight tracking-tighter md:text-6xl">
-          Kaufanfrage eingegangen
+        <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tighter md:text-5xl">
+          Bestellung eingegangen
         </h1>
         <div className="border border-gray-200 rounded-lg p-6">
           <p className="mb-2 text-lg">
-            Vielen Dank, Ihre Kaufanfrage wurde erfasst. Es wurde keine Zahlung
+            Vielen Dank, Ihre Bestellung wurde erfasst. Es wurde keine Zahlung
             vorgenommen.
           </p>
           <p className="mb-1 text-gray-700">
-            <span className="font-semibold">Anfragenummer:</span>{" "}
+            <span className="font-semibold">Bestellnummer:</span>{" "}
             {result.orderNumber}
           </p>
           <p className="mb-1 text-gray-700">
@@ -150,20 +150,18 @@ export default function Checkout() {
           </p>
           {result.confirmationEmailSent ? (
             <p className="text-sm text-gray-600">
-              Eine Bestätigungs-E-Mail mit einem Link zur Stornierung wurde an{" "}
-              <span className="font-medium">{result.email}</span> gesendet. Wir
-              melden uns zur Verfügbarkeit und vereinbaren die Zahlung per Rechnung.
+              Eine Bestätigungs-Mail mit einem Link zur Stornierung wurde an
+              Ihre Mail-Adresse gesendet.
             </p>
           ) : (
             <p className="text-sm text-gray-600">
-              Wir melden uns zur Verfügbarkeit und vereinbaren die Zahlung per Rechnung.
               Der Versand einer E-Mail mit dem Link zur Stornierung konnte nicht bestätigt werden.
-              Bitte kontaktieren Sie den Shop, wenn Sie Ihre Anfrage stornieren möchten.
+              Bitte kontaktieren Sie den Shop, wenn Sie Ihre Bestellung stornieren möchten.
             </p>
           )}
           {!result.merchantEmailSent && (
             <p className="mt-3 text-sm text-red-700" role="alert">
-              Wir konnten nicht bestätigen, dass der Shop eine E-Mail zu Ihrer Anfrage erhalten hat. Bitte kontaktieren Sie den Shop direkt und nennen Sie Ihre Anfragenummer.
+              Wir konnten nicht bestätigen, dass der Shop eine E-Mail zu Ihrer Bestellung erhalten hat. Bitte kontaktieren Sie den Shop direkt und nennen Sie Ihre Bestellnummer.
             </p>
           )}
         </div>
@@ -187,7 +185,7 @@ export default function Checkout() {
             }}
             className="border border-gray-300 px-5 py-3 rounded hover:bg-gray-50 transition-colors"
           >
-            Weitere Anfrage stellen
+            Neue Bestellung starten
           </button>
         </div>
       </div>
