@@ -196,7 +196,7 @@ export default function Checkout() {
     return (
       <div className="mx-auto max-w-2xl">
         <h1 className="mb-6 text-5xl font-bold leading-tight tracking-tighter md:text-6xl">
-          Warenkorb und Kaufanfrage
+          Ihr Warenkorb
         </h1>
         <div className="border border-gray-200 rounded-lg p-6 text-center">
           <p className="mb-4 text-lg text-gray-700">Ihr Warenkorb ist leer.</p>
@@ -213,13 +213,9 @@ export default function Checkout() {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <h1 className="mb-8 text-5xl font-bold leading-tight tracking-tighter md:text-6xl">
-        Warenkorb und Kaufanfrage
-      </h1>
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
         <section aria-label="Ihr Warenkorb">
-          <h2 className="mb-4 text-xl font-bold">Ihr Warenkorb</h2>
+          <h1 className="mb-4 text-xl font-bold">Ihr Warenkorb</h1>
           <ul className="divide-y divide-gray-200 border border-gray-200 rounded-lg">
             {items.map((item) => (
               <li key={item.productId} className="flex items-center gap-4 p-4">
@@ -361,12 +357,18 @@ export default function Checkout() {
                 <span>Zwischensumme</span>
                 <span className="tabular-nums">€{subtotal.toFixed(2)}</span>
               </div>
-              <div className="mb-2 flex items-center justify-between text-sm">
+              <div className="mb-2 flex items-center justify-between gap-4 text-sm">
                 <span>Versand</span>
-                <span>{shipping === null ? "Wird nach Annahme berechnet und mitgeteilt" : shipping === 0 ? "Kostenlos" : `€${shipping.toFixed(2)}`}</span>
+                <span className="text-right">
+                  {shipping === null
+                    ? "Innerhalb von Deutschland 4 €, ab 58 € versandkostenfrei"
+                    : shipping === 0
+                      ? "Kostenlos"
+                      : `€${shipping.toFixed(2)}`}
+                </span>
               </div>
               <div className="mb-4 flex items-center justify-between text-lg font-bold">
-                <span>Gesamtbetrag{shipping === null ? " ohne Versand" : ""}</span>
+                <span>Gesamtbetrag</span>
                 <span className="tabular-nums">€{(subtotal + (shipping ?? 0)).toFixed(2)}</span>
               </div>
               <button
@@ -379,7 +381,7 @@ export default function Checkout() {
             </div>
 
             <p className="text-xs text-gray-500">
-              Innerhalb Deutschlands kostet der Versand bei einer Zwischensumme bis einschließlich 57 € 4 €; darüber ist er kostenlos. Für andere Länder werden die Versandkosten nach Annahme der Bestellung berechnet und mitgeteilt. Die Verfügbarkeit wird persönlich bestätigt. Es erfolgt keine Online-Zahlung; wir kontaktieren Sie zur Rechnungsstellung.
+              Für andere Länder sind die Versandkosten nicht im Gesamtbetrag enthalten und werden nach Annahme der Bestellung berechnet und mitgeteilt. Die Verfügbarkeit wird persönlich bestätigt. Es erfolgt keine Online-Zahlung; wir liefern per Rechnung.
             </p>
           </form>
         </section>
