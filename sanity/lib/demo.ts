@@ -56,7 +56,7 @@ export const introText = [
         _key: "b1b2c3d4e5f60",
         _type: "span",
         marks: [],
-        text: "Diese Website widmet sich dem Leben und Werk von Albert Vigoleis Thelen und bietet Informationen zu seinen Publikationen, seiner Biographie und aktuellen Neuigkeiten aus der Thelen-Forschung.",
+        text: "Diese Website widmet sich dem Leben und Werk von Albert Vigoleis Thelen, informiert über neue Entwicklungen, Neuerscheinungen und den Stand der Forschung.",
       },
     ],
     markDefs: [],

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Checkout from "./checkout";
 
 export const metadata: Metadata = {
-  title: "Warenkorb und Kaufanfrage",
+  title: "Ihr Warenkorb",
 };
 
 export const dynamic = "force-dynamic";

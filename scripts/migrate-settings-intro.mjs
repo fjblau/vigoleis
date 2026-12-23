@@ -52,7 +52,7 @@ const introText = [
   ]),
   block([
     span(
-      "Diese Website widmet sich dem Leben und Werk von Albert Vigoleis Thelen und bietet Informationen zu seinen Publikationen, seiner Biographie und aktuellen Neuigkeiten aus der Thelen-Forschung.",
+      "Diese Website widmet sich dem Leben und Werk von Albert Vigoleis Thelen, informiert über neue Entwicklungen, Neuerscheinungen und den Stand der Forschung.",
     ),
   ]),
 ];
