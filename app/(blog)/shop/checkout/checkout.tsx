@@ -33,7 +33,7 @@ const EMPTY_FORM: FormState = {
   name: "",
   email: "",
   phone: "",
-  shippingAddress: { ...EMPTY_ADDRESS },
+  shippingAddress: { ...EMPTY_ADDRESS, country: "Deutschland" },
   billingAddress: { ...EMPTY_ADDRESS },
 };
 
@@ -46,7 +46,11 @@ export default function Checkout() {
   >(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
-  const shipping = shippingCost(form.shippingAddress.country, subtotal);
+  const shippingCountry = form.shippingAddress.country.trim();
+  const shipping = shippingCost(shippingCountry, subtotal);
+  const unknownShippingMessage = shippingCountry
+    ? "Wird nach Annahme berechnet und mitgeteilt"
+    : "Bitte geben Sie Ihr Lieferland an";
   const [sameAsShipping, setSameAsShipping] = useState(true);
   const requestId = useRef<string | null>(null);
 
@@ -176,11 +180,7 @@ export default function Checkout() {
             type="button"
             onClick={() => {
               setResult(null);
-              setForm({
-                ...EMPTY_FORM,
-                shippingAddress: { ...EMPTY_ADDRESS },
-                billingAddress: { ...EMPTY_ADDRESS },
-              });
+              setForm(EMPTY_FORM);
               setSameAsShipping(true);
             }}
             className="border border-gray-300 px-5 py-3 rounded hover:bg-gray-50 transition-colors"
@@ -361,15 +361,17 @@ export default function Checkout() {
                 <span>Versand</span>
                 <span className="text-right">
                   {shipping === null
-                    ? "Innerhalb von Deutschland 4 €, ab 58 € versandkostenfrei"
+                    ? unknownShippingMessage
                     : shipping === 0
                       ? "Kostenlos"
                       : `€${shipping.toFixed(2)}`}
                 </span>
               </div>
-              <div className="mb-4 flex items-center justify-between text-lg font-bold">
+              <div className="mb-4 flex items-center justify-between gap-4 text-lg font-bold">
                 <span>Gesamtbetrag</span>
-                <span className="tabular-nums">€{(subtotal + (shipping ?? 0)).toFixed(2)}</span>
+                <span className="text-right tabular-nums">
+                  {shipping === null ? "Noch nicht bekannt" : `€${(subtotal + shipping).toFixed(2)}`}
+                </span>
               </div>
               <button
                 type="submit"
@@ -381,7 +383,7 @@ export default function Checkout() {
             </div>
 
             <p className="text-xs text-gray-500">
-              Für andere Länder sind die Versandkosten nicht im Gesamtbetrag enthalten und werden nach Annahme der Bestellung berechnet und mitgeteilt. Die Verfügbarkeit wird persönlich bestätigt. Es erfolgt keine Online-Zahlung; wir liefern per Rechnung.
+              Innerhalb von Deutschland 4 €, ab 58 € versandkostenfrei. Für andere Länder werden die Versandkosten nach Annahme der Bestellung berechnet und mitgeteilt. Die Verfügbarkeit wird persönlich bestätigt. Es erfolgt keine Online-Zahlung; wir liefern per Rechnung.
             </p>
           </form>
         </section>
